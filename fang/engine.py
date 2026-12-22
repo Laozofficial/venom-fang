@@ -188,7 +188,10 @@ class Fang:
                 return known
         path = this.find(name)
         key = str(path)
-        modified = path.stat().st_mtime
+        # The size as well as the time: two saves within one tick of the file system's clock (common on
+        # Windows) share a modification time, and the second edit would otherwise go unseen
+        status = path.stat()
+        modified = (status.st_mtime_ns, status.st_size)
         cached = this._compiled.get(key)
         if cached and cached[0] == modified:
             if not this.watchFiles:

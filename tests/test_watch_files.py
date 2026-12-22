@@ -1,4 +1,6 @@
 """With watchFiles off, a template is read once and later edits are not picked up until the cache is flushed."""
+import os
+
 from fang.engine import Fang
 
 
@@ -28,4 +30,15 @@ def test_flushing_the_cache_rereads_templates(tmp_path):
     fang.render("hello", {"name": "Ada"})
     (tmp_path / "hello.fang.html").write_text("Goodbye, dear {{ $name }}", encoding="utf-8")
     fang.flushCache()
+    assert fang.render("hello", {"name": "Ada"}) == "Goodbye, dear Ada"
+
+
+def test_an_edit_within_the_same_clock_tick_is_still_seen(tmp_path):
+    template = tmp_path / "hello.fang.html"
+    template.write_text("Hello {{ $name }}", encoding="utf-8")
+    saved = template.stat()
+    fang = Fang([tmp_path])
+    assert fang.render("hello", {"name": "Ada"}) == "Hello Ada"
+    template.write_text("Goodbye, dear {{ $name }}", encoding="utf-8")
+    os.utime(template, ns=(saved.st_atime_ns, saved.st_mtime_ns))
     assert fang.render("hello", {"name": "Ada"}) == "Goodbye, dear Ada"
