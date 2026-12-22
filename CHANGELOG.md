@@ -11,6 +11,15 @@ read and patched:
 
 ## [Unreleased]
 
+### Fixed
+
+- An edited template is re-read even when it was saved twice within one tick of the file system's clock,
+  which on Windows kept serving the old version.
+
+### Added
+
+- The package ships a `py.typed` marker, so type checkers read its type hints.
+
 ## [0.0.6] - 2026-12-12
 
 ### Added
