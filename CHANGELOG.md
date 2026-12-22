@@ -11,6 +11,8 @@ read and patched:
 
 ## [Unreleased]
 
+## [0.0.7] - 2026-12-22
+
 ### Fixed
 
 - An edited template is re-read even when it was saved twice within one tick of the file system's clock,
