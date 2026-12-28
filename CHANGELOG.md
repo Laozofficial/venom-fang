@@ -18,6 +18,7 @@ The first stable release. Everything documented keeps working in every 1.x relea
 
 ### Changed
 
+- `@json` escapes `<`, `>`, `&` and `'`, so a value cannot end the `<script>` tag it is in.
 - Tested on Python 3.11 to 3.15.
 
 ## [0.0.7] - 2026-12-22
