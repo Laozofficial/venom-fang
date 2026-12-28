@@ -244,9 +244,11 @@ def styleList(styles: Any) -> str:
 
 
 def toJson(value: Any, **options: Any) -> HtmlString:
+    """@json($value). Like @js, it writes < > & and ' as unicode escapes, so a value holding
+    </script> cannot end the tag it is printed in."""
     if hasattr(value, "toDict"):
         value = value.toDict()
-    return HtmlString(json.dumps(value, default=_jsonDefault, **options))
+    return HtmlString(_escapeForMarkup(json.dumps(value, default=_jsonDefault, **options)))
 
 
 def toJavaScript(value: Any) -> HtmlString:

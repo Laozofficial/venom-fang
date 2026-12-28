@@ -51,7 +51,7 @@ def test_attribute_helpers():
     assert render("@style(['color: red', 'font-weight: bold' => $bold])", bold=False) == 'style="color: red;"'
     assert render("<input @checked($c) @selected($s) @disabled($d) @required(true)>", c=True, s=False, d=True) \
         == "<input checked  disabled required>"
-    assert render("@json($d)", d={"a": [1, "<"]}) == '{"a": [1, "<"]}'
+    assert render("@json($d)", d={"a": [1, "<"]}) == '{"a": [1, "\\u003C"]}'
     assert render("@method('PUT')") == '<input type="hidden" name="_method" value="PUT">'
 
 
